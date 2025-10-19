@@ -1,0 +1,403 @@
+ (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/style.css b/style.css
+index c7c951db387ca10f02ba9a25448b6db23d2a5412..7ab3207e6390fadde538955b9f4feb708e45240c 100644
+--- a/style.css
++++ b/style.css
+@@ -175,58 +175,100 @@ img{max-width:100%; display:block}
+ .section__head{text-align:center; padding:56px 0 22px}
+ .section__head h2{font-size:32px; margin:0 0 6px}
+ .section__head p{color:var(--muted); margin:0}
+ 
+ /* Toolbar */
+ .toolbar{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:6px 0 16px}
+ .filters{display:flex; gap:8px; flex-wrap:wrap}
+ .chip{border:1px solid var(--line); background:var(--chip); color:var(--chip-ink); padding:8px 12px; border-radius:999px; cursor:pointer}
+ .chip.is-active, .chip:focus{background:var(--chip-active); color:var(--chip-active-ink)}
+ .sort select{padding:10px 12px; border:1px solid var(--line); border-radius:10px}
+ 
+ /* Grid de produtos (3 colunas no desktop) */
+ .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:20px; padding-bottom:56px}
+ .card{grid-column:span 4; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; display:flex; flex-direction:column}
+ .card__media{aspect-ratio:4/5; background:#f2f2f2}
+ .card__media img{width:100%; height:100%; object-fit:cover}
+ .card__body{padding:14px}
+ .card__title{font-size:16px; margin:2px 0 6px}
+ .card__desc{color:var(--muted); font-size:14px; min-height:38px}
+ .price{font-weight:700; margin:8px 0}
+ .card__actions{display:flex; gap:8px; margin-top:auto}
+ 
+ /* Lightbox */
+ .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:60}
+ .lightbox.is-open{display:flex}
+-.lightbox img{max-width:min(92vw,1100px); max-height:86vh; border-radius:12px}
+-.lightbox__close{position:absolute; top:24px; right:24px; border:0; background:rgba(255,255,255,.92); border-radius:999px; width:44px; height:44px; cursor:pointer}
+-
+-/* Newsletter */
+-.newsletter{background:#111; color:#fff; margin:40px 0}
+-.newsletter__inner{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:26px 0}
+-.newsletter__form{display:flex; gap:8px}
+-.newsletter__form input{padding:12px 14px; border-radius:8px; border:0; min-width:260px}
++.lightbox img{max-width:min(92vw,1100px); max-height:86vh; border-radius:12px}
++.lightbox__close{position:absolute; top:24px; right:24px; border:0; background:rgba(255,255,255,.92); border-radius:999px; width:44px; height:44px; cursor:pointer}
++
++/* IA Hub */
++.ia-hub{background:linear-gradient(180deg,#ffffff 0%,#f5f5ff 100%); margin:60px 0; padding:50px 0}
++.ia-hub__grid{display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:36px; align-items:start}
++.ia-hub__panel,.ia-hub__chat{background:#fff; border:1px solid rgba(17,17,17,.08); border-radius:20px; padding:28px; box-shadow:0 18px 48px rgba(17,17,17,.08)}
++.ia-hub__panel h3,.ia-hub__chat h3{margin-top:0; font-size:22px}
++.ia-hub__field{display:flex; flex-direction:column; gap:6px; margin-bottom:18px}
++.ia-hub__field label{font-weight:600}
++.ia-hub__field select{padding:12px 14px; border-radius:12px; border:1px solid var(--line); font-size:15px; background:#fafafa}
++.ia-hub__field small{color:var(--muted)}
++.ia-hub__profile{background:#f6f7ff; border:1px solid rgba(17,17,17,.06); border-radius:16px; padding:16px; margin:24px 0}
++.ia-hub__profile h4{margin:0 0 6px}
++.ia-hub__profile p{margin:0; color:var(--muted); line-height:1.5}
++.ia-hub__stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0}
++.ia-hub__stats div{background:#fdfdfd; border:1px solid rgba(17,17,17,.06); border-radius:14px; padding:12px}
++.ia-hub__stats dt{font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 6px}
++.ia-hub__stats dd{margin:0; font-size:18px; font-weight:700}
++.ia-hub__forja{margin-top:28px; padding-top:24px; border-top:1px solid rgba(17,17,17,.08); display:flex; flex-direction:column; gap:18px}
++.ia-hub__forja h3{margin:0; font-size:20px}
++.ia-hub__forja-desc{margin:0; color:var(--muted); line-height:1.5}
++.ia-hub__field-head{display:flex; align-items:center; justify-content:space-between; font-weight:600}
++.ia-hub__field--range input[type=range]{accent-color:#111}
++.ia-hub__field--toggle{flex-direction:row; align-items:center; gap:12px; margin-bottom:0}
++.ia-hub__field--toggle input{width:18px; height:18px}
++.ia-hub__chatlog{border:1px solid rgba(17,17,17,.1); border-radius:16px; padding:16px; background:#fafafa; height:360px; overflow:auto; display:flex; flex-direction:column; gap:14px}
++.ia-hub__message{background:#fff; border-radius:14px; padding:12px 14px; line-height:1.5; box-shadow:0 6px 18px rgba(17,17,17,.06)}
++.ia-hub__message strong{display:block; margin-bottom:4px}
++.ia-hub__message--user{align-self:flex-end; background:#dfe8ff}
++.ia-hub__message--system{background:#111; color:#fff}
++.ia-hub__message em{color:#555}
++.ia-hub__form{margin-top:20px; display:flex; flex-direction:column; gap:12px}
++.ia-hub__form textarea{resize:vertical; min-height:110px; padding:14px; border-radius:12px; border:1px solid var(--line); font-family:inherit; font-size:15px}
++.ia-hub__form .btn{align-self:flex-end}
++.ia-hub__blueprint{margin-top:24px; border:1px solid rgba(17,17,17,.08); border-radius:18px; padding:20px; background:#f8f8ff; display:flex; flex-direction:column; gap:16px}
++.ia-hub__blueprint h4{margin:0; font-size:18px}
++.ia-hub__blueprint-head{display:flex; align-items:center; justify-content:space-between; gap:12px}
++.ia-hub__blueprint article{display:flex; flex-direction:column; gap:12px}
++.ia-hub__blueprint ol,.ia-hub__blueprint ul{margin:8px 0 0 18px; padding:0; line-height:1.5}
++.ia-hub__blueprint-footnote{margin:0; font-size:13px; color:var(--muted)}
++.ia-hub__blueprint section h5{margin:0 0 6px; font-size:14px; text-transform:uppercase; letter-spacing:.05em}
++.ia-hub__blueprint section p{margin:0; line-height:1.5}
++.ia-hub__blueprint section ul li{margin-bottom:4px}
++
++/* Newsletter */
++.newsletter{background:#111; color:#fff; margin:40px 0}
++.newsletter__inner{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:26px 0}
++.newsletter__form{display:flex; gap:8px}
++.newsletter__form input{padding:12px 14px; border-radius:8px; border:0; min-width:260px}
+ 
+ /* Instagram */
+ .insta__grid{
+   display:grid;
+   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+   gap:10px;
+   padding:0 20px 40px;
+ }
+ .insta__grid img{
+   width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:8px;
+ }
+ 
+ /* Footer */
+ .footer{background:#f8f8f8; border-top:1px solid var(--line); margin-top:32px; box-shadow: 0 -1px 0 rgba(0,0,0,0.02) inset;}
+ .footer__grid{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:20px; padding:40px 0}
+ .footer__logo {
+   max-height: 260px;  /* Ajuste a altura máxima para a logo */
+   width: auto;       /* Garante que a largura seja ajustada proporcionalmente */
+   height: auto;      /* Mantém a proporção da imagem */
+   display: block;    /* Garante que a logo seja exibida como um bloco */
+   margin-bottom: 16px; /* Ajuste a margem inferior para dar um espaçamento ao rodapé */
+ }
+ .footer__grid h4{margin:0 0 8px}
+ .footer__grid ul{list-style:none; padding:0; margin:0}
+ .footer__grid a{color:inherit; text-decoration:none}
+@@ -244,66 +286,70 @@ img{max-width:100%; display:block}
+   display:inline-flex; align-items:center; justify-content:center;
+   padding:10px 12px; background:#fff; border:1px solid var(--line); border-radius:10px;
+ }
+ .footer__payments img{ max-width: 200px; height:auto; filter:none; opacity:1; }
+ 
+ /* WhatsApp flutuante */
+ .fab-whats{
+   position:fixed; right:16px; bottom:16px; z-index:70;
+   display:inline-flex; align-items:center; gap:8px;
+   background:#25D366; color:#fff; border-radius:999px; padding:12px 14px;
+   text-decoration:none; box-shadow:0 10px 30px rgba(0,0,0,.18); font-weight:700
+ }
+ .fab-whats svg{display:block}
+ 
+ /* Cookies */
+ .cookie{
+   position:fixed; left:50%; transform:translateX(-50%);
+   bottom:16px; z-index:80; background:#000000; border:1px solid var(--line);
+   border-radius:12px; padding:14px; box-shadow:0 10px 30px rgba(0,0,0,.1);
+   max-width:720px; width:calc(100% - 24px); display:none;
+ }
+ .cookie__actions{display:flex; gap:8px; margin-top:8px}
+ body.cookie-open{ padding-bottom:96px; }
+ 
+ /* Responsivo */
+-@media (max-width: 1024px){
+-  .card{grid-column:span 6}
+-  .hero__slides{height:460px}
+-}
+-@media (max-width: 720px){
+-  .nav__toggle{display:inline-block}
+-  .nav__menu{position:absolute; top:100%; left:0; right:0; background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; display:none; flex-direction:column; gap:12px}
+-  .nav__menu.is-open{display:flex}
+-  .hero{padding:16px 0 0}
+-  .hero__slides{height:380px; max-width:95%}
+-  .insta__grid{grid-template-columns:repeat(3,1fr)}
+-  .footer__grid{grid-template-columns:1fr 1fr}
+-  .card{grid-column:span 12}
+-  .search{right:12px}
+-  body.cookie-open{ padding-bottom:120px }
+-}
++@media (max-width: 1024px){
++  .ia-hub__grid{grid-template-columns:1fr}
++  .card{grid-column:span 6}
++  .hero__slides{height:460px}
++}
++@media (max-width: 720px){
++  .nav__toggle{display:inline-block}
++  .nav__menu{position:absolute; top:100%; left:0; right:0; background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; display:none; flex-direction:column; gap:12px}
++  .nav__menu.is-open{display:flex}
++  .hero{padding:16px 0 0}
++  .hero__slides{height:380px; max-width:95%}
++  .insta__grid{grid-template-columns:repeat(3,1fr)}
++  .footer__grid{grid-template-columns:1fr 1fr}
++  .card{grid-column:span 12}
++  .search{right:12px}
++  .ia-hub__panel,.ia-hub__chat{padding:20px}
++  .ia-hub__blueprint-head{flex-direction:column; align-items:flex-start; gap:8px}
++  .ia-hub__field--toggle{align-items:flex-start}
++  body.cookie-open{ padding-bottom:120px }
++}
+ 
+ /* Estilos para a página Sobre */
+ #sobre {
+   padding: 40px 0;
+ }
+ 
+ .about {
+   display: flex;
+   gap: 40px;
+   flex-direction: row;
+   align-items: flex-start;
+ }
+ 
+ .about__image img {
+   width: 300px; 
+   height: auto;
+   border-radius: 8px;
+   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+ }
+ 
+ .about__content {
+   max-width: 800px;
+ }
+ 
+ .about__content h3 { 
+EOF
+)
+   diff --git a/style.css b/style.css
+index c7c951db387ca10f02ba9a25448b6db23d2a5412..7ab3207e6390fadde538955b9f4feb708e45240c 100644
+--- a/style.css
++++ b/style.css
+@@ -175,58 +175,100 @@ img{max-width:100%; display:block}
+ .section__head{text-align:center; padding:56px 0 22px}
+ .section__head h2{font-size:32px; margin:0 0 6px}
+ .section__head p{color:var(--muted); margin:0}
+ 
+ /* Toolbar */
+ .toolbar{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:6px 0 16px}
+ .filters{display:flex; gap:8px; flex-wrap:wrap}
+ .chip{border:1px solid var(--line); background:var(--chip); color:var(--chip-ink); padding:8px 12px; border-radius:999px; cursor:pointer}
+ .chip.is-active, .chip:focus{background:var(--chip-active); color:var(--chip-active-ink)}
+ .sort select{padding:10px 12px; border:1px solid var(--line); border-radius:10px}
+ 
+ /* Grid de produtos (3 colunas no desktop) */
+ .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:20px; padding-bottom:56px}
+ .card{grid-column:span 4; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; display:flex; flex-direction:column}
+ .card__media{aspect-ratio:4/5; background:#f2f2f2}
+ .card__media img{width:100%; height:100%; object-fit:cover}
+ .card__body{padding:14px}
+ .card__title{font-size:16px; margin:2px 0 6px}
+ .card__desc{color:var(--muted); font-size:14px; min-height:38px}
+ .price{font-weight:700; margin:8px 0}
+ .card__actions{display:flex; gap:8px; margin-top:auto}
+ 
+ /* Lightbox */
+ .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:60}
+ .lightbox.is-open{display:flex}
+-.lightbox img{max-width:min(92vw,1100px); max-height:86vh; border-radius:12px}
+-.lightbox__close{position:absolute; top:24px; right:24px; border:0; background:rgba(255,255,255,.92); border-radius:999px; width:44px; height:44px; cursor:pointer}
+-
+-/* Newsletter */
+-.newsletter{background:#111; color:#fff; margin:40px 0}
+-.newsletter__inner{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:26px 0}
+-.newsletter__form{display:flex; gap:8px}
+-.newsletter__form input{padding:12px 14px; border-radius:8px; border:0; min-width:260px}
++.lightbox img{max-width:min(92vw,1100px); max-height:86vh; border-radius:12px}
++.lightbox__close{position:absolute; top:24px; right:24px; border:0; background:rgba(255,255,255,.92); border-radius:999px; width:44px; height:44px; cursor:pointer}
++
++/* IA Hub */
++.ia-hub{background:linear-gradient(180deg,#ffffff 0%,#f5f5ff 100%); margin:60px 0; padding:50px 0}
++.ia-hub__grid{display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:36px; align-items:start}
++.ia-hub__panel,.ia-hub__chat{background:#fff; border:1px solid rgba(17,17,17,.08); border-radius:20px; padding:28px; box-shadow:0 18px 48px rgba(17,17,17,.08)}
++.ia-hub__panel h3,.ia-hub__chat h3{margin-top:0; font-size:22px}
++.ia-hub__field{display:flex; flex-direction:column; gap:6px; margin-bottom:18px}
++.ia-hub__field label{font-weight:600}
++.ia-hub__field select{padding:12px 14px; border-radius:12px; border:1px solid var(--line); font-size:15px; background:#fafafa}
++.ia-hub__field small{color:var(--muted)}
++.ia-hub__profile{background:#f6f7ff; border:1px solid rgba(17,17,17,.06); border-radius:16px; padding:16px; margin:24px 0}
++.ia-hub__profile h4{margin:0 0 6px}
++.ia-hub__profile p{margin:0; color:var(--muted); line-height:1.5}
++.ia-hub__stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0}
++.ia-hub__stats div{background:#fdfdfd; border:1px solid rgba(17,17,17,.06); border-radius:14px; padding:12px}
++.ia-hub__stats dt{font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 6px}
++.ia-hub__stats dd{margin:0; font-size:18px; font-weight:700}
++.ia-hub__forja{margin-top:28px; padding-top:24px; border-top:1px solid rgba(17,17,17,.08); display:flex; flex-direction:column; gap:18px}
++.ia-hub__forja h3{margin:0; font-size:20px}
++.ia-hub__forja-desc{margin:0; color:var(--muted); line-height:1.5}
++.ia-hub__field-head{display:flex; align-items:center; justify-content:space-between; font-weight:600}
++.ia-hub__field--range input[type=range]{accent-color:#111}
++.ia-hub__field--toggle{flex-direction:row; align-items:center; gap:12px; margin-bottom:0}
++.ia-hub__field--toggle input{width:18px; height:18px}
++.ia-hub__chatlog{border:1px solid rgba(17,17,17,.1); border-radius:16px; padding:16px; background:#fafafa; height:360px; overflow:auto; display:flex; flex-direction:column; gap:14px}
++.ia-hub__message{background:#fff; border-radius:14px; padding:12px 14px; line-height:1.5; box-shadow:0 6px 18px rgba(17,17,17,.06)}
++.ia-hub__message strong{display:block; margin-bottom:4px}
++.ia-hub__message--user{align-self:flex-end; background:#dfe8ff}
++.ia-hub__message--system{background:#111; color:#fff}
++.ia-hub__message em{color:#555}
++.ia-hub__form{margin-top:20px; display:flex; flex-direction:column; gap:12px}
++.ia-hub__form textarea{resize:vertical; min-height:110px; padding:14px; border-radius:12px; border:1px solid var(--line); font-family:inherit; font-size:15px}
++.ia-hub__form .btn{align-self:flex-end}
++.ia-hub__blueprint{margin-top:24px; border:1px solid rgba(17,17,17,.08); border-radius:18px; padding:20px; background:#f8f8ff; display:flex; flex-direction:column; gap:16px}
++.ia-hub__blueprint h4{margin:0; font-size:18px}
++.ia-hub__blueprint-head{display:flex; align-items:center; justify-content:space-between; gap:12px}
++.ia-hub__blueprint article{display:flex; flex-direction:column; gap:12px}
++.ia-hub__blueprint ol,.ia-hub__blueprint ul{margin:8px 0 0 18px; padding:0; line-height:1.5}
++.ia-hub__blueprint-footnote{margin:0; font-size:13px; color:var(--muted)}
++.ia-hub__blueprint section h5{margin:0 0 6px; font-size:14px; text-transform:uppercase; letter-spacing:.05em}
++.ia-hub__blueprint section p{margin:0; line-height:1.5}
++.ia-hub__blueprint section ul li{margin-bottom:4px}
++
++/* Newsletter */
++.newsletter{background:#111; color:#fff; margin:40px 0}
++.newsletter__inner{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:26px 0}
++.newsletter__form{display:flex; gap:8px}
++.newsletter__form input{padding:12px 14px; border-radius:8px; border:0; min-width:260px}
+ 
+ /* Instagram */
+ .insta__grid{
+   display:grid;
+   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+   gap:10px;
+   padding:0 20px 40px;
+ }
+ .insta__grid img{
+   width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:8px;
+ }
+ 
+ /* Footer */
+ .footer{background:#f8f8f8; border-top:1px solid var(--line); margin-top:32px; box-shadow: 0 -1px 0 rgba(0,0,0,0.02) inset;}
+ .footer__grid{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:20px; padding:40px 0}
+ .footer__logo {
+   max-height: 260px;  /* Ajuste a altura máxima para a logo */
+   width: auto;       /* Garante que a largura seja ajustada proporcionalmente */
+   height: auto;      /* Mantém a proporção da imagem */
+   display: block;    /* Garante que a logo seja exibida como um bloco */
+   margin-bottom: 16px; /* Ajuste a margem inferior para dar um espaçamento ao rodapé */
+ }
+ .footer__grid h4{margin:0 0 8px}
+ .footer__grid ul{list-style:none; padding:0; margin:0}
+ .footer__grid a{color:inherit; text-decoration:none}
+@@ -244,66 +286,70 @@ img{max-width:100%; display:block}
+   display:inline-flex; align-items:center; justify-content:center;
+   padding:10px 12px; background:#fff; border:1px solid var(--line); border-radius:10px;
+ }
+ .footer__payments img{ max-width: 200px; height:auto; filter:none; opacity:1; }
+ 
+ /* WhatsApp flutuante */
+ .fab-whats{
+   position:fixed; right:16px; bottom:16px; z-index:70;
+   display:inline-flex; align-items:center; gap:8px;
+   background:#25D366; color:#fff; border-radius:999px; padding:12px 14px;
+   text-decoration:none; box-shadow:0 10px 30px rgba(0,0,0,.18); font-weight:700
+ }
+ .fab-whats svg{display:block}
+ 
+ /* Cookies */
+ .cookie{
+   position:fixed; left:50%; transform:translateX(-50%);
+   bottom:16px; z-index:80; background:#000000; border:1px solid var(--line);
+   border-radius:12px; padding:14px; box-shadow:0 10px 30px rgba(0,0,0,.1);
+   max-width:720px; width:calc(100% - 24px); display:none;
+ }
+ .cookie__actions{display:flex; gap:8px; margin-top:8px}
+ body.cookie-open{ padding-bottom:96px; }
+ 
+ /* Responsivo */
+-@media (max-width: 1024px){
+-  .card{grid-column:span 6}
+-  .hero__slides{height:460px}
+-}
+-@media (max-width: 720px){
+-  .nav__toggle{display:inline-block}
+-  .nav__menu{position:absolute; top:100%; left:0; right:0; background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; display:none; flex-direction:column; gap:12px}
+-  .nav__menu.is-open{display:flex}
+-  .hero{padding:16px 0 0}
+-  .hero__slides{height:380px; max-width:95%}
+-  .insta__grid{grid-template-columns:repeat(3,1fr)}
+-  .footer__grid{grid-template-columns:1fr 1fr}
+-  .card{grid-column:span 12}
+-  .search{right:12px}
+-  body.cookie-open{ padding-bottom:120px }
+-}
++@media (max-width: 1024px){
++  .ia-hub__grid{grid-template-columns:1fr}
++  .card{grid-column:span 6}
++  .hero__slides{height:460px}
++}
++@media (max-width: 720px){
++  .nav__toggle{display:inline-block}
++  .nav__menu{position:absolute; top:100%; left:0; right:0; background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; display:none; flex-direction:column; gap:12px}
++  .nav__menu.is-open{display:flex}
++  .hero{padding:16px 0 0}
++  .hero__slides{height:380px; max-width:95%}
++  .insta__grid{grid-template-columns:repeat(3,1fr)}
++  .footer__grid{grid-template-columns:1fr 1fr}
++  .card{grid-column:span 12}
++  .search{right:12px}
++  .ia-hub__panel,.ia-hub__chat{padding:20px}
++  .ia-hub__blueprint-head{flex-direction:column; align-items:flex-start; gap:8px}
++  .ia-hub__field--toggle{align-items:flex-start}
++  body.cookie-open{ padding-bottom:120px }
++}
+ 
+ /* Estilos para a página Sobre */
+ #sobre {
+   padding: 40px 0;
+ }
+ 
+ .about {
+   display: flex;
+   gap: 40px;
+   flex-direction: row;
+   align-items: flex-start;
+ }
+ 
+ .about__image img {
+   width: 300px; 
+   height: auto;
+   border-radius: 8px;
+   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+ }
+ 
+ .about__content {
+   max-width: 800px;
+ }
+ 
+ .about__content h3 {
